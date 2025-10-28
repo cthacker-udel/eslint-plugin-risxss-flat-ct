@@ -1,55 +1,53 @@
-'use strict';
+"use strict";
 
-const path = require('path');
-const importModules = require('import-modules');
+const path = require("path");
+const importModules = require("import-modules");
 
 const plugin = {
   meta: {
-    name: 'eslint-plugin-risxss',
-    version: '1.0.0'
+    name: "eslint-plugin-risxss",
+    version: "1.0.0",
   },
-  rules: importModules(path.resolve(__dirname, 'rules'), { camelize: false }),
-  configs: {}
+  rules: importModules(path.resolve(__dirname, "rules"), { camelize: false }),
+  configs: {},
 };
 
 // Создаем конфигурацию для ESLint 9 (flat config)
 plugin.configs.recommended = {
-  name: 'risxss/recommended',
+  name: "risxss/recommended",
   languageOptions: {
     ecmaVersion: 2022,
-    sourceType: 'module',
+    sourceType: "module",
     parserOptions: {
       ecmaFeatures: {
-        jsx: true
-      }
-    }
+        jsx: true,
+      },
+    },
   },
   plugins: {
-    risxss: plugin
+    risxss: plugin,
   },
   rules: {
-    'risxss/catch-potential-xss-react': 'error',
-    'risxss/catch-potential-xss-vue': 'error'
-  }
+    "risxss/catch-potential-xss-react": "error",
+  },
 };
 
 // Для совместимости с ESLint 8 (legacy config)
 plugin.configs.legacy = {
   env: {
-    es6: true
+    es6: true,
   },
   parserOptions: {
     ecmaVersion: 2022,
-    sourceType: 'module',
+    sourceType: "module",
     ecmaFeatures: {
-      jsx: true
-    }
+      jsx: true,
+    },
   },
-  plugins: ['risxss'],
+  plugins: ["risxss"],
   rules: {
-    'risxss/catch-potential-xss-react': 'error',
-    'risxss/catch-potential-xss-vue': 'error'
-  }
+    "risxss/catch-potential-xss-react": "error",
+  },
 };
 
 module.exports = plugin;

@@ -1,5 +1,5 @@
 {
-  "name": "eslint-plugin-risxss-flat",
+  "name": "eslint-plugin-risxss-flat-ct",
   "version": "2.2.0",
   "description": "Various XSS-hunter ESLint rules",
   "author": "SergoDrovski",
@@ -45,7 +45,6 @@
     "eslint-plugin-eslint-plugin": "^2.0.1",
     "esm": "^3.2.25",
     "nyc": "^15.1.0",
-    "vue-eslint-parser": "^7.6.0",
     "xo": "^0.36.1"
   },
   "peerDependencies": {
